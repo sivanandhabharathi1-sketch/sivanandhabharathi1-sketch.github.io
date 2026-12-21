@@ -12,47 +12,6 @@ function words(children){
   return child;
  });
 }
-
-function animateHeroZoom(hero, desktop, pinned) {
- const title = hero.querySelector('.pressure-headline');
- const artwork = hero.querySelector('.hero-art');
- const copy = hero.querySelector('.hero-copy');
- const timeline = gsap.timeline({
-  scrollTrigger: {
-   trigger: hero,
-   start: pinned ? 'top 88px' : 'top top',
-   end: () => '+=' + Math.round(innerHeight * (pinned ? .86 : .64)),
-   pin: pinned,
-   scrub: desktop ? .45 : .25,
-   invalidateOnRefresh: true,
-  },
- });
-
- timeline
-  .to(title, {
-   scale: pinned ? 4.6 : desktop ? 2.7 : 1.35,
-   x: pinned ? '12vw' : 0,
-   y: desktop ? '17vh' : '4vh',
-   transformOrigin: desktop ? '48% 55%' : '18% 55%',
-   duration: .93,
-   ease: 'power2.in',
-  }, 0)
-  .to(title, {opacity: 0, duration: .32, ease: 'power1.inOut'}, .68)
-  .to(artwork, {
-   scale: desktop ? 1.62 : 1.17,
-   xPercent: desktop ? -10 : 0,
-   yPercent: desktop ? -5 : -3,
-   duration: 1,
-   ease: 'power2.inOut',
-  }, 0)
-  .to(copy.querySelectorAll('.eyebrow, .hero-description'), {
-   y: desktop ? -36 : -14,
-   opacity: pinned ? 0 : .75,
-   duration: .55,
-   ease: 'power1.inOut',
-  }, 0);
-}
-
 export function RevealTitle({as:Tag='h2',children,...props}){return <Tag {...props} className={`motion-title ${props.className||''}`}>{words(children)}</Tag>}
 
 export function usePortfolioMotion(root,enabled,paused){
@@ -66,7 +25,7 @@ export function usePortfolioMotion(root,enabled,paused){
   const tick=time=>lenis?.raf(time*1000);if(lenis)gsap.ticker.add(tick);
   const ctx=gsap.context(()=>{
    const mm=gsap.matchMedia();
-   mm.add({desktop:'(min-width: 701px)',mobile:'(max-width: 700px)',tall:'(min-height: 640px)',reduce:'(prefers-reduced-motion: reduce)'},context=>{
+   mm.add({desktop:'(min-width: 701px)',mobile:'(max-width: 700px)',reduce:'(prefers-reduced-motion: reduce)'},context=>{
     if(context.conditions.reduce)return;
     const desktop=context.conditions.desktop;
     if(!desktop){
@@ -117,7 +76,8 @@ export function usePortfolioMotion(root,enabled,paused){
      if(footer)gsap.fromTo(footer,{y:desktop?24:12},{y:0,ease:'none',scrollTrigger:{trigger:footer,start:'top bottom',end:'top 65%',scrub:.4}});
 
      gsap.fromTo('.pressure-chunk',{yPercent:105,opacity:0},{yPercent:0,opacity:1,duration:1.1,stagger:.12,delay:.18,ease:'power3.out'});
-     animateHeroZoom(hero, desktop, desktop && context.conditions.tall);
+     gsap.to('.hero-art',{y:desktop?35:15,scale:desktop?1.07:1.025,rotation:0,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:.65}});
+     gsap.to('.hero-copy',{y:desktop?-95:-35,scale:desktop?.965:1,transformOrigin:'0 0',ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:.65}});
     }
    });
   },root);

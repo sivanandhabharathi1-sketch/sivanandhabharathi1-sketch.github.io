@@ -111,7 +111,7 @@ function App(){
 
 
 
- useEffect(()=>{if(introBlocking||reduced||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const ctx=gsap.context(()=>{if(page==='home')gsap.timeline({defaults:{ease:'power2.out'}}).from('.hero-art',{opacity:0,duration:.7}).from('.hero-actions',{y:20,opacity:0,duration:.6},.22);gsap.utils.toArray('[data-enter]:not(.chapter > section)').forEach(el=>gsap.from(el,{y:20,opacity:0,duration:.6,scrollTrigger:{trigger:el,start:'top 94%',once:true}}));if(page==='home')ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',onUpdate:self=>{scroll.current=self.progress}})},root);return()=>ctx.revert()},[reduced,introBlocking]);
+ useEffect(()=>{if(introBlocking)return;const ctx=gsap.context(()=>{if(reduced){gsap.set('[data-enter], .hero-copy > *, .hero-art',{clearProps:'all'});return}if(page==='home')gsap.timeline({defaults:{ease:'power2.out'}}).from('.hero-art',{opacity:0,duration:.7}).from('.hero-copy > *',{y:20,opacity:0,duration:.6,stagger:.07},.15);gsap.utils.toArray('[data-enter]:not(.chapter > section)').forEach(el=>gsap.from(el,{y:20,opacity:0,duration:.6,scrollTrigger:{trigger:el,start:'top 94%',once:true}}));if(page==='home')ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',onUpdate:self=>{scroll.current=self.progress}})},root);return()=>ctx.revert()},[reduced,introBlocking]);
 
  useEffect(()=>{const id=requestAnimationFrame(()=>ScrollTrigger.refresh());return()=>cancelAnimationFrame(id)},[filter]);
 
@@ -123,9 +123,7 @@ function App(){
 
   const mm=gsap.matchMedia();
 
-  mm.add({desktop:'(min-width: 701px)',mobile:'(max-width: 700px)',reduce:'(prefers-reduced-motion: reduce)'},context=>{
-
-   if(context.conditions.reduce)return;
+  mm.add({desktop:'(min-width: 701px)',mobile:'(max-width: 700px)'},context=>{
 
    const desktop=context.conditions.desktop;
 
@@ -136,11 +134,12 @@ function App(){
     const frame=card.querySelector('.project-image'),image=frame.querySelector('img'),caption=card.querySelector('.project-caption'),tools=card.querySelector('.tools-pending');
 
     if(!desktop){
+     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
      gsap.fromTo(card,{y:24,opacity:.8},{y:0,opacity:1,duration:.55,ease:'power2.out',scrollTrigger:{trigger:card,start:'top 97%',once:true}});
      const presentation=frame.querySelector('.stage-tilt');
      if(presentation)gsap.fromTo(presentation,
-      {y:24,x:index%2?10:-10,rotation:index%2?1.4:-1.4,scale:.9},
-      {y:-18,x:index%2?-6:6,rotation:0,scale:1.05,ease:'none',scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:.3,invalidateOnRefresh:true}});
+      {y:24,x:index%2?10:-10,rotation:index%2?1.4:-1.4},
+      {y:-18,x:index%2?-6:6,rotation:0,ease:'none',scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:.3,invalidateOnRefresh:true}});
      return;
     }
 
@@ -158,11 +157,11 @@ function App(){
 
     }else{
 
-     tl.fromTo(frame,{y:60,rotationX:4,rotationY:left?-3:3,scale:.8,clipPath:'inset(5% 5% 5% 5% round 12px)'},{y:0,rotationX:0,rotationY:0,scale:1,clipPath:'inset(0% 0% 0% 0% round 12px)',ease:'power1.out',duration:1},0);
+     tl.fromTo(frame,{y:desktop?60:28,rotationX:desktop?4:0,rotationY:desktop?(left?-3:3):0,scale:desktop?.93:.97,clipPath:'inset(3% 3% 3% 3% round 12px)'},{y:0,rotationX:0,rotationY:0,scale:1,clipPath:'inset(0% 0% 0% 0% round 12px)',ease:'none',duration:1},0);
 
      if(image&&!frame.querySelector('.project-stage'))tl.fromTo(image,{scale:1.22,yPercent:7},{scale:1,yPercent:0,ease:'none',duration:1},0);
      const screen=frame.querySelector('.stage-screen img');
-     if(screen)gsap.fromTo(screen,{scale:1.28,yPercent:8},{scale:1.08,yPercent:-4,ease:'none',scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:.5}});
+     if(desktop&&screen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)gsap.fromTo(screen,{scale:1.16,yPercent:desktop?8:4},{scale:1.1,yPercent:desktop?-8:-4,ease:'none',scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:.5}});
 
      tl.fromTo([caption,tools],{y:28,opacity:.35},{y:0,opacity:1,stagger:.08,ease:'none',duration:.45},.45);
 

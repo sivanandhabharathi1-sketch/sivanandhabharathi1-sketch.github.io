@@ -32,5 +32,5 @@
 @media(prefers-reduced-motion:reduce){.skills-cloud{min-height:100svh}.skills-cloud-stage{position:relative;top:0;height:auto;min-height:760px}}
 
 /* Intro and skill words share one uninterrupted black chapter. */
-.home-intro-group{display:flow-root;overflow-x:clip}
+.home-intro-group{display:flow-root}
 .home-intro-group>.hero,.home-intro-group>.skills-cloud{width:100%;margin-block:0}
