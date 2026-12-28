@@ -1,10 +1,11 @@
 import React from 'react';
 import {projects} from './projects';
+import {automotiveBattery} from './automotiveBattery';
 import './project-folder.css';
 import './glass-folder.css';
 
 export default function ProjectFolder(){
- const work=projects.filter(project=>!project.placeholder);
+ const work=[automotiveBattery, ...projects].filter(project=>!project.placeholder);
  return <a className="glass-folder-link" href="/work/" aria-label={`Explore my work \u2014 view ${work.length} projects`}>
   <span className="glass-folder-scene" aria-hidden="true">
    <span className="glass-folder-ground"/>

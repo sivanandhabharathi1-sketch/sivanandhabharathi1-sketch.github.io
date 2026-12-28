@@ -1,0 +1,56 @@
+.project-card.battery-card .project-image {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  height: auto;
+  background: #050505;
+}
+
+.battery-card .project-image > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.battery-section-title {
+  margin: 28px 0 10px;
+  color: #f4f3ef;
+  font-size: clamp(18px, 3vw, 23px);
+}
+
+.battery-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin-block: 16px 34px;
+}
+
+.battery-shots figure {
+  margin: 0;
+  color: #ddd;
+}
+
+.battery-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #353535;
+  border-radius: 6px;
+}
+
+.battery-shots figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.battery-contributions > div {
+  grid-template-columns: minmax(100px, 1fr) 2fr;
+  gap: 12px;
+  font-size: 14px;
+}
+
+@media (max-width: 560px) {
+  .battery-shots,
+  .battery-contributions > div {
+    grid-template-columns: 1fr;
+  }
+}

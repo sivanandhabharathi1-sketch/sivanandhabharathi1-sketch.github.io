@@ -14,6 +14,7 @@ A responsive portfolio for Siva's UI/UX design, graphic design, 3D animation, an
 - Randomized, scroll-driven skill-word reveals in a continuous black introduction.
 - A white Experience chapter showing 1+ year at Arijentek, followed by black Projects.
 - Animated pixel transitions between chapters, distinct project presentations, and accessible project dialogs.
+- An automotive battery animation case study with Blender renders, a six-poster gallery, and a homepage link to the Google Drive projects folder.
 - A mobile corner menu whose five squares change from a plus to a close icon.
 - Native vertical touch scrolling over the 3D scene, reduced-motion fallbacks, and offscreen animation suspension.
 
@@ -63,7 +64,7 @@ assets/           Repository preview
 
 ## Dependencies and network use
 
-React and Vite provide the application and build. Three.js and React Three Fiber render the hero. GSAP/ScrollTrigger and Lenis handle motion. The main pixel and Geist fonts and project images are local. Google Fonts supplies supplementary DM Sans and Space Grotesk faces; local/system fallbacks remain available. External Framer, Behance, social, and email links open the original destinations. No API keys, server, database, or environment variables are required.
+React and Vite provide the application and build. Three.js and React Three Fiber render the hero. GSAP/ScrollTrigger and Lenis handle motion. The main pixel and Geist fonts and project images are local. Google Fonts supplies supplementary DM Sans and Space Grotesk faces; local/system fallbacks remain available. External Google Drive, Framer, Behance, social, and email links open the original destinations. No API keys, server, database, or environment variables are required.
 
 ## Artwork and attribution
 
