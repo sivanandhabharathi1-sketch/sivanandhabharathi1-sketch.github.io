@@ -9,3 +9,8 @@
 @keyframes scroll-dot-drift{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(7px);opacity:1}}
 @keyframes scroll-chevron-float{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 @media(max-width:700px){.hero-bottom .hero-scroll-cue{gap:7px}.hero-scroll-cue .scroll-cue-text{font-size:9px;letter-spacing:.5px}.hero-scroll-cue .scroll-mouse{width:16px;height:25px}.scroll-mouse i{left:6px;top:5px}.hero-scroll-cue svg{width:15px;height:15px}}
+.hero .hero-drive-link {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 7px 0;
+}

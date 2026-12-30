@@ -44,14 +44,6 @@
   font-size: 14px;
 }
 
-.home-project-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 32px;
-  margin-top: 44px;
-}
-
 .home-posters .poster-gallery {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 3vw, 40px);
